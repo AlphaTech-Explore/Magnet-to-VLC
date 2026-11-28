@@ -18,6 +18,13 @@ const buildCustomBtn = document.getElementById("buildCustomBtn");
 const customResultBox = document.getElementById("customResultBox");
 const customStreamUrl = document.getElementById("customStreamUrl");
 
+const debridProvider = document.getElementById("debridProvider");
+const debridApiKey = document.getElementById("debridApiKey");
+const debridBtn = document.getElementById("debridBtn");
+const debridStatus = document.getElementById("debridStatus");
+const debridResultBox = document.getElementById("debridResultBox");
+const debridStreamUrl = document.getElementById("debridStreamUrl");
+
 let currentParsed = null;
 
 function base32ToHex(base32) {
@@ -134,6 +141,8 @@ function renderResults(data) {
 
 function getStreamableUrl() {
   if (!currentParsed) return null;
+  const debridUrl = debridStreamUrl.textContent.trim();
+  if (debridUrl && /^https?:\/\//i.test(debridUrl)) return debridUrl;
   if (currentParsed.webSeeds.length > 0) return currentParsed.webSeeds[0];
   const custom = customStreamUrl.textContent.trim();
   if (custom && /^https?:\/\//i.test(custom)) return custom;
@@ -181,6 +190,46 @@ clearBtn.addEventListener("click", () => {
   errorMsg.classList.add("hidden");
   resultsSection.classList.add("hidden");
   currentParsed = null;
+});
+
+debridBtn.addEventListener("click", async () => {
+  if (!currentParsed) return;
+  const apiKey = debridApiKey.value.trim();
+  const provider = debridProvider.value;
+  if (!apiKey) {
+    debridStatus.textContent = "Please enter your Debrid API key.";
+    debridStatus.classList.remove("hidden");
+    return;
+  }
+
+  debridBtn.disabled = true;
+  debridStatus.textContent = "Converting magnet link via Debrid...";
+  debridStatus.classList.remove("hidden");
+  debridResultBox.classList.add("hidden");
+
+  try {
+    const res = await fetch("/api/debrid", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ provider, apiKey, magnet: currentParsed.raw }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || "Failed to convert magnet link.");
+    }
+    if (data.pending) {
+      debridStatus.textContent = data.message;
+      return;
+    }
+    debridStreamUrl.textContent = data.url;
+    debridResultBox.classList.remove("hidden");
+    debridStatus.textContent = "Direct link ready! Click 'Download .m3u for VLC' or copy the URL.";
+    updateM3uButtonState();
+  } catch (err) {
+    debridStatus.textContent = `Error: ${err.message}`;
+  } finally {
+    debridBtn.disabled = false;
+  }
 });
 
 buildCustomBtn.addEventListener("click", () => {

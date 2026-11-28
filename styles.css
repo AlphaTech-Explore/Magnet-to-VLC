@@ -59,7 +59,9 @@ body {
 }
 
 textarea,
-input[type="url"] {
+input[type="url"],
+input[type="password"],
+.select {
   width: 100%;
   background: var(--bg);
   color: var(--text);
@@ -71,8 +73,16 @@ input[type="url"] {
   resize: vertical;
 }
 
+.select {
+  width: auto;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 textarea:focus,
-input[type="url"]:focus {
+input[type="url"]:focus,
+input[type="password"]:focus,
+.select:focus {
   outline: none;
   border-color: var(--primary);
 }

@@ -68,6 +68,31 @@
       </div>
 
       <div class="subsection">
+        <h3>Debrid Instant Stream (Full Speed)</h3>
+        <p class="hint">
+          Convert any magnet link to a full-speed direct HTTPS link for VLC using your Debrid API key (Real-Debrid, AllDebrid, or TorBox).
+        </p>
+        <div class="input-row">
+          <select id="debridProvider" class="select">
+            <option value="realdebrid">Real-Debrid</option>
+            <option value="alldebrid">AllDebrid</option>
+            <option value="torbox">TorBox</option>
+          </select>
+          <input
+            id="debridApiKey"
+            type="password"
+            placeholder="Paste your Debrid API Key"
+          />
+          <button id="debridBtn" class="btn primary">Get Direct Link</button>
+        </div>
+        <p id="debridStatus" class="hint hidden"></p>
+        <div id="debridResultBox" class="copy-row hidden" style="margin-top: 0.5rem;">
+          <code id="debridStreamUrl" class="meta-value mono"></code>
+          <button class="btn icon-btn" data-copy-target="debridStreamUrl">Copy</button>
+        </div>
+      </div>
+
+      <div class="subsection">
         <h3>Custom Streamer / Seedbox Endpoint (Optional)</h3>
         <p class="hint">
           If you run a local or self-hosted torrent-to-HTTP streamer (e.g. <code>http://localhost:8080/stream?magnet=</code>), enter its base URL to build a one-click VLC stream URL.
