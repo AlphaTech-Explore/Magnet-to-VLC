@@ -127,7 +127,25 @@ function renderResults(data) {
   }
 
   customResultBox.classList.add("hidden");
+  customStreamUrl.textContent = "";
+  updateM3uButtonState();
   resultsSection.classList.remove("hidden");
+}
+
+function getStreamableUrl() {
+  if (!currentParsed) return null;
+  if (currentParsed.webSeeds.length > 0) return currentParsed.webSeeds[0];
+  const custom = customStreamUrl.textContent.trim();
+  if (custom && /^https?:\/\//i.test(custom)) return custom;
+  return null;
+}
+
+function updateM3uButtonState() {
+  const url = getStreamableUrl();
+  downloadM3uBtn.disabled = !url;
+  downloadM3uBtn.title = url
+    ? "Download .m3u playlist for VLC"
+    : "Requires an HTTP Web Seed (ws=) or Custom Streamer URL — VLC cannot open raw magnet: links";
 }
 
 function copyText(text, btn) {
@@ -172,13 +190,17 @@ buildCustomBtn.addEventListener("click", () => {
   const fullUrl = `${base}${encodeURIComponent(currentParsed.raw)}`;
   customStreamUrl.textContent = fullUrl;
   customResultBox.classList.remove("hidden");
+  updateM3uButtonState();
 });
 
 downloadM3uBtn.addEventListener("click", () => {
-  if (!currentParsed) return;
-  const targetUrl =
-    currentParsed.webSeeds[0] ||
-    (customStreamUrl.textContent ? customStreamUrl.textContent : currentParsed.raw);
+  const targetUrl = getStreamableUrl();
+  if (!targetUrl) {
+    errorMsg.textContent =
+      "VLC cannot open raw magnet: links. Add an HTTP Web Seed (ws=) or build a Custom Streamer URL first.";
+    errorMsg.classList.remove("hidden");
+    return;
+  }
   const m3uContent = `#EXTM3U\n#EXTINF:-1,${currentParsed.dn}\n${targetUrl}\n`;
   const blob = new Blob([m3uContent], { type: "audio/x-mpegurl" });
   const a = document.createElement("a");

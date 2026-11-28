@@ -1,12 +1,12 @@
 :root {
-  --bg: #0f1117;
-  --surface: #181b24;
-  --border: #2a2f3d;
-  --text: #e6e8ef;
-  --muted: #9aa1b2;
-  --primary: #ff7a18;
-  --primary-hover: #e56a10;
-  --error: #ff5c5c;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --primary: #ea580c;
+  --primary-hover: #c2410c;
+  --error: #cf222e;
   --radius: 10px;
 }
 
@@ -103,13 +103,13 @@ input[type="url"]:focus {
 }
 
 .btn.secondary {
-  background: #252a38;
+  background: #f3f4f6;
   color: var(--text);
   border: 1px solid var(--border);
 }
 
 .btn.secondary:hover {
-  background: #2f3546;
+  background: #e5e7eb;
 }
 
 .btn.ghost {
@@ -127,12 +127,17 @@ input[type="url"]:focus {
 }
 
 .btn.icon-btn {
-  background: #252a38;
+  background: #f3f4f6;
   color: var(--text);
   border: 1px solid var(--border);
   padding: 0.3rem 0.65rem;
   font-size: 0.75rem;
   flex-shrink: 0;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .section-header {
