@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnet to VLC Stream Helper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Magnet to VLC Stream Helper</h1>
+      <p class="subtitle">
+        Parse magnet links, extract HTTP web seeds, generate <code>.m3u</code> playlists, and prepare URLs for VLC Network Stream.
+      </p>
+    </header>
+
+    <section class="card">
+      <label for="magnetInput" class="label">Magnet Link</label>
+      <textarea
+        id="magnetInput"
+        rows="4"
+        placeholder="magnet:?xt=urn:btih:..."
+        spellcheck="false"
+      ></textarea>
+      <div class="actions">
+        <button id="parseBtn" class="btn primary">Parse Magnet Link</button>
+        <button id="sampleBtn" class="btn secondary">Load Sample</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+      <p id="errorMsg" class="error hidden"></p>
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <div class="section-header">
+        <h2>Parsed Metadata</h2>
+        <button id="downloadM3uBtn" class="btn secondary small">Download .m3u for VLC</button>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Name</span>
+          <span id="metaName" class="meta-value">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">InfoHash (Hex)</span>
+          <div class="copy-row">
+            <code id="metaHash" class="meta-value mono">—</code>
+            <button class="btn icon-btn" data-copy-target="metaHash" title="Copy InfoHash">Copy</button>
+          </div>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Size</span>
+          <span id="metaSize" class="meta-value">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Trackers</span>
+          <span id="metaTrackersCount" class="meta-value">0</span>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>HTTP Web Seeds (Direct VLC Stream Links)</h3>
+        <p class="hint">
+          If the magnet link includes <code>ws=</code> (BEP-19 WebSeed) URLs, VLC can stream them directly via <strong>Media → Open Network Stream</strong>.
+        </p>
+        <div id="webSeedsList" class="list-box"></div>
+      </div>
+
+      <div class="subsection">
+        <h3>Custom Streamer / Seedbox Endpoint (Optional)</h3>
+        <p class="hint">
+          If you run a local or self-hosted torrent-to-HTTP streamer (e.g. <code>http://localhost:8080/stream?magnet=</code>), enter its base URL to build a one-click VLC stream URL.
+        </p>
+        <div class="input-row">
+          <input
+            id="customBaseInput"
+            type="url"
+            placeholder="http://localhost:8080/stream?magnet="
+          />
+          <button id="buildCustomBtn" class="btn secondary">Build URL</button>
+        </div>
+        <div id="customResultBox" class="copy-row hidden" style="margin-top: 0.75rem;">
+          <code id="customStreamUrl" class="meta-value mono"></code>
+          <button class="btn icon-btn" data-copy-target="customStreamUrl">Copy</button>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <h3>Trackers</h3>
+        <ul id="trackersList" class="trackers-list"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Runs 100% client-side in your browser. No data is sent to any server.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
